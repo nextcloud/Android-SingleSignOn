@@ -48,7 +48,8 @@ import static com.nextcloud.android.sso.exceptions.SSOException.parseNextcloudCu
 public class AidlNetworkRequest extends NetworkRequest {
     private static final String TAG = AidlNetworkRequest.class.getCanonicalName();
 
-    private IInputStreamService mService = null;
+    private final Object mStateLock = new Object();
+    private volatile IInputStreamService mService = null;
     private final AtomicBoolean mBound = new AtomicBoolean(false); // Flag indicating whether the service connection has been established
     private final AtomicBoolean mBindingRequested = new AtomicBoolean(false); // Flag indicating whether we have called bind on the service
 
@@ -61,44 +62,54 @@ public class AidlNetworkRequest extends NetworkRequest {
      */
     private final ServiceConnection mConnection = new ServiceConnection() {
         public void onServiceConnected(ComponentName className, IBinder service) {
-            Log.d(TAG, "[onServiceConnected] called from Thread: [" + Thread.currentThread().getName() + "] with IBinder [" + className.toString() + "]: " + service);
+            Log.d(TAG, "[onServiceConnected] called from Thread: [" + Thread.currentThread().getName() + "] with IBinder [" + className + "]: " + service);
 
-            final NextcloudAPI.ApiConnectedListener callback = mCallback;
-            if (mDestroyed || callback == null) {
-                // API has been closed while the connection was still being established
-                Log.w(TAG, "[onServiceConnected] API already closed - ignoring connection to [" + className + "]");
-                return;
-            }
+            final NextcloudAPI.ApiConnectedListener callback;
+            synchronized (mStateLock) {
+                callback = mCallback;
+                if (mDestroyed || callback == null) {
+                    // API has been closed while the connection was still being established
+                    Log.w(TAG, "[onServiceConnected] API already closed - ignoring connection to [" + className + "]");
+                    return;
+                }
 
-            mService = IInputStreamService.Stub.asInterface(service);
-            mBound.set(true);
-            synchronized (mBound) {
-                mBound.notifyAll();
+                mService = IInputStreamService.Stub.asInterface(service);
+                mBound.set(true);
+                mStateLock.notifyAll();
             }
             callback.onConnected();
         }
 
         public void onServiceDisconnected(ComponentName className) {
-            Log.w(TAG, "[onServiceDisconnected] [" + className.toString() + "]");
+            Log.w(TAG, "[onServiceDisconnected] [" + className + "]");
             // This is called when the connection with the service has been
             // unexpectedly disconnected -- that is, its process crashed or the service was
             // terminated due to an update (e.g. google play store)
 
-            if (!mDestroyed) {
-                // In case we're currently not reconnecting
-                Log.d(TAG, "[onServiceDisconnected] Reconnecting lost service connection to component: [" + className.toString() + "]");
-                reconnect();
-            } else {
-                // API was destroyed on purpose
+            final boolean shouldReconnect;
+            synchronized (mStateLock) {
                 mService = null;
                 mBound.set(false);
+                shouldReconnect = !mDestroyed;
+            }
+            if (shouldReconnect) {
+                // In case we're currently not reconnecting
+                Log.d(TAG, "[onServiceDisconnected] Reconnecting lost service connection to component: [" + className + "]");
+                reconnect();
             }
         }
     };
 
     public void connect(String type) {
         Log.d(TAG, "[connect] Binding to AccountManagerService for type [" + type + "]");
-        super.connect(type);
+        final Context context;
+        synchronized (mStateLock) {
+            super.connect(type);
+            context = mContext;
+            if (context == null) {
+                throw new IllegalStateException(DESTROYED_ERROR_MESSAGE);
+            }
+        }
 
         final String componentName = FilesAppTypeRegistry.getInstance().findByAccountType(type).packageId();
 
@@ -109,16 +120,30 @@ public class AidlNetworkRequest extends NetworkRequest {
             intentService.setComponent(new ComponentName(componentName,
                 "com.owncloud.android.services.AccountManagerService"));
             // https://developer.android.com/reference/android/content/Context#BIND_ABOVE_CLIENT
-            if (!mContext.bindService(intentService, mConnection, Context.BIND_AUTO_CREATE | Context.BIND_ABOVE_CLIENT)) {
+            if (!context.bindService(intentService, mConnection, Context.BIND_AUTO_CREATE | Context.BIND_ABOVE_CLIENT)) {
                 Log.d(TAG, "[connect] Binding to AccountManagerService returned false");
                 throw new IllegalStateException("Binding to AccountManagerService returned false");
             } else {
                 Log.d(TAG, "[connect] Bound to AccountManagerService successfully");
-                mBindingRequested.set(true);
+                final boolean unbindImmediately;
+                synchronized (mStateLock) {
+                    if (mDestroyed) {
+                        unbindImmediately = true;
+                    } else {
+                        mBindingRequested.set(true);
+                        unbindImmediately = false;
+                    }
+                }
+                if (unbindImmediately) {
+                    safeUnbindService(context);
+                }
             }
         } catch (SecurityException e) {
             Log.e(TAG, "[connect] can't bind to AccountManagerService, check permission in Manifest");
-            mCallback.onError(e);
+            final NextcloudAPI.ApiConnectedListener callback = mCallback;
+            if (!mDestroyed && callback != null) {
+                callback.onError(e);
+            }
         }
     }
 
@@ -130,44 +155,90 @@ public class AidlNetworkRequest extends NetworkRequest {
 
     @Override
     public void close() {
-        super.close();
-
-        unbindService();
-        mContext = null;
+        final Context contextToUnbind;
+        synchronized (mStateLock) {
+            super.close();
+            if (mBindingRequested.getAndSet(false)) {
+                contextToUnbind = mContext;
+                if (contextToUnbind == null) {
+                    Log.e(TAG, "[unbindService] Context was null, cannot unbind nextcloud single sign-on service connection!");
+                }
+            } else {
+                contextToUnbind = null;
+            }
+            mContext = null;
+            mBound.set(false);
+            mService = null;
+            mStateLock.notifyAll();
+        }
+        if (contextToUnbind != null) {
+            safeUnbindService(contextToUnbind);
+        }
     }
 
     private void unbindService() {
         // Unbind whenever a binding has been requested: the ServiceConnection stays registered
         // even if the connection has not been established yet and would otherwise still receive
         // onServiceConnected() after this API has been closed
-        if (mBindingRequested.getAndSet(false)) {
-            if (mContext != null) {
-                Log.d(TAG, "[unbindService] Unbinding AccountManagerService");
-                mContext.unbindService(mConnection);
+        final Context contextToUnbind;
+        synchronized (mStateLock) {
+            if (mBindingRequested.getAndSet(false)) {
+                contextToUnbind = mContext;
+                if (contextToUnbind == null) {
+                    Log.e(TAG, "[unbindService] Context was null, cannot unbind nextcloud single sign-on service connection!");
+                }
             } else {
-                Log.e(TAG, "[unbindService] Context was null, cannot unbind nextcloud single sign-on service connection!");
+                contextToUnbind = null;
             }
+            mBound.set(false);
+            mService = null;
         }
-        mBound.set(false);
-        mService = null;
+        if (contextToUnbind != null) {
+            safeUnbindService(contextToUnbind);
+        }
     }
 
-    private void waitForApi() throws NextcloudApiNotRespondingException {
-        synchronized (mBound) {
+    private void safeUnbindService(@NonNull Context context) {
+        try {
+            Log.d(TAG, "[unbindService] Unbinding AccountManagerService");
+            context.unbindService(mConnection);
+        } catch (IllegalArgumentException e) {
+            Log.w(TAG, "[unbindService] Service was not registered or already unbound: " + e.getMessage());
+        }
+    }
+
+    @VisibleForTesting
+    IInputStreamService waitForApi() throws NextcloudApiNotRespondingException {
+        synchronized (mStateLock) {
+            ensureNotDestroyed();
             // If service is not bound yet.. wait
-            if (!mBound.get()) {
+            final long deadlineMs = System.currentTimeMillis() + 10_000L;
+            while (!mDestroyed && (!mBound.get() || mService == null)) {
+                final long remainingMs = deadlineMs - System.currentTimeMillis();
+                if (remainingMs <= 0) {
+                    break;
+                }
                 Log.v(TAG, "[waitForApi] - api not ready yet.. waiting [" + Thread.currentThread().getName() + "]");
                 try {
-                    mBound.wait(10_000); // wait up to 10 seconds
-
-                    // If api is still not bound after 10 seconds.. try reconnecting
-                    if (!mBound.get()) {
-                        throw new NextcloudApiNotRespondingException(mContext);
-                    }
+                    mStateLock.wait(remainingMs);
                 } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
                     Log.e(TAG, "WaitForAPI failed", ex);
+                    break;
                 }
             }
+
+            ensureNotDestroyed();
+
+            // If api is still not bound after 10 seconds.. try reconnecting
+            if (!mBound.get() || mService == null) {
+                final Context context = mContext;
+                if (context == null) {
+                    throw new IllegalStateException(DESTROYED_ERROR_MESSAGE);
+                }
+                throw new NextcloudApiNotRespondingException(context);
+            }
+            return mService;
         }
     }
 
@@ -180,17 +251,22 @@ public class AidlNetworkRequest extends NetworkRequest {
      * @throws Exception or SSOException
      */
     public Response performNetworkRequestV2(NextcloudRequest request, InputStream requestBodyInputStream) throws Exception {
+        ensureNotDestroyed();
         final ParcelFileDescriptor output = performAidlNetworkRequestV2(request, requestBodyInputStream);
         final InputStream os = new ParcelFileDescriptor.AutoCloseInputStream(output);
         try {
             final var response = deserializeObjectV2(os);
 
             // Handle Remote Exceptions
-            if (response.exception() != null) {
-                if (response.exception().getMessage() != null) {
-                    throw parseNextcloudCustomException(mContext, response.exception());
+            final Exception remoteException = response.exception();
+            if (remoteException != null) {
+                if (remoteException.getMessage() != null) {
+                    final Context context = mContext;
+                    if (context != null) {
+                        throw parseNextcloudCustomException(context, remoteException);
+                    }
                 }
-                throw response.exception();
+                throw remoteException;
             }
             // os stream needs to stay open to be able to read response
             return new Response(os, response.headers);
@@ -217,7 +293,7 @@ public class AidlNetworkRequest extends NetworkRequest {
         }
 
         // Wait for api to be initialized
-        waitForApi();
+        final IInputStreamService service = waitForApi();
 
         // Log.d(TAG, request.url);
         request.setAccountName(getAccountName());
@@ -232,8 +308,8 @@ public class AidlNetworkRequest extends NetworkRequest {
 
         try (ParcelFileDescriptor input = pipeFrom(is, thread -> Log.d(TAG, "copy data from service finished"))) {
             return requestBodyInputStream == null
-                    ? mService.performNextcloudRequestV2(input)
-                    : mService.performNextcloudRequestAndBodyStreamV2(input, pipeFrom(requestBodyInputStream, thread -> Log.d(TAG, "copy data from service finished")));
+                    ? service.performNextcloudRequestV2(input)
+                    : service.performNextcloudRequestAndBodyStreamV2(input, pipeFrom(requestBodyInputStream, thread -> Log.d(TAG, "copy data from service finished")));
         }
     }
 
