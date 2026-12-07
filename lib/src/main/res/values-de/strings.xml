@@ -43,7 +43,7 @@
     <string name="nextcloud_unsupported_method_action">Kontakt</string>
 
     <string name="nextcloud_files_app_not_supported_title">Nextcloud Files-App aktualisieren</string>
-    <string name="nextcloud_files_app_not_supported_message">Bei Ihrer Nextcloud Files-App handelt es sich um eine ältere Version, die die Single Sign-On-Funktion noch nicht unterstützt.</string>
+    <string name="nextcloud_files_app_not_supported_message">Bei Ihrer Nextcloud-Files-App handelt es sich um eine ältere Version, die die Single-Sign-On-Funktion noch nicht unterstützt.</string>
     <string name="nextcloud_files_app_not_supported_action">Aktualisieren</string>
 
     <string name="nextcloud_files_api_not_responding_title">API reagiert nicht</string>
