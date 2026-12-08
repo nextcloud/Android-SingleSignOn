@@ -12,45 +12,45 @@
 
     <string name="unknown_error_title">Okänt fel</string>
 
-    <string name="no_current_account_selected_exception_title">Inget konto valt</string>
-    <string name="no_current_account_selected_exception_message">Välj ett konto och försök igen.</string>
+    <string name="no_current_account_selected_exception_title">Inget konto har valts</string>
+    <string name="no_current_account_selected_exception_message">Du måste ange det aktuella kontot innan du utför åtgärden. Läs dokumentationen om hur du gör.</string>
     <string name="no_current_account_selected_exception_action">Dokumentation</string>
 
     <string name="android_get_accounts_permission_not_granted_exception_title">Behörighet har inte beviljats</string>
-    <string name="android_get_accounts_permission_not_granted_exception_message">För att använda Nextcloud Single Sign On på denna enhet måste du ge behörighet till att komma åt dina konton</string>
+    <string name="android_get_accounts_permission_not_granted_exception_message">För att använda Nextclouds funktion för enkel inloggning på den här enheten måste du ge appen behörighet att komma åt dina konton</string>
 
     <string name="token_mismatch_title">Fel vid autentisering</string>
-    <string name="token_mismatch_message">Förutsatt att autentiserings-token inte matchar eller paketnamnet inte är tillåtet att utföra denna åtgärd</string>
+    <string name="token_mismatch_message">Den angivna autentiseringstoken stämmer inte, eller så saknar paketnamnet behörighet att utföra åtgärden</string>
 
-    <string name="nextcloud_files_app_not_installed_title">Nextcloud Files är inte installerad</string>
-    <string name="nextcloud_files_app_not_installed_message">Denna app är beroende av Nextcloud-appen. Vänligen installera den för att använda denna app.</string>
+    <string name="nextcloud_files_app_not_installed_title">Appen Nextcloud Files är inte installerad</string>
+    <string name="nextcloud_files_app_not_installed_message">Den här appen kräver Nextcloud Files-appen. Installera den för att använda funktionen.</string>
     <string name="nextcloud_files_app_not_installed_action">Installera</string>
 
     <string name="nextcloud_files_app_account_not_found_title">Kontot hittades inte</string>
-    <string name="nextcloud_files_app_account_not_found_message">Det gick inte att hitta något konto i Nextcloud-appen. Lägg till ett konto och försök igen.</string>
-    <string name="nextcloud_files_app_account_not_found_with_account_message" formatted="true">Kontot %1$s hittades inte i Nextcloud-appen.</string>
+    <string name="nextcloud_files_app_account_not_found_message">Det begärda kontot hittades inte i appen Nextcloud Files</string>
+    <string name="nextcloud_files_app_account_not_found_with_account_message" formatted="true">Kontot %1$s hittades inte i appen Nextcloud Files</string>
 
     <string name="nextcloud_files_app_account_permission_not_granted_title">Behörighet har inte beviljats</string>
-    <string name="nextcloud_files_app_account_permission_not_granted_message">Den här appen har inte fått åtkomst till kontot i Nextcloud-appen. Välj kontot igen och bevilja åtkomst.</string>
+    <string name="nextcloud_files_app_account_permission_not_granted_message">Du måste godkänna de begärda behörigheterna för att använda funktionen för enkel inloggning.</string>
 
-    <string name="nextcloud_http_request_failed_title">Förfrågan misslyckades</string>
-    <string name="nextcloud_http_request_failed_message" formatted="true">HTTP-förfrågan misslyckades med HTTP-statuskod: %1$d</string>
+    <string name="nextcloud_http_request_failed_title">Begäran misslyckades</string>
+    <string name="nextcloud_http_request_failed_message" formatted="true">HTTP-begäran misslyckades med statuskod: %1$d</string>
 
-    <string name="nextcloud_files_app_no_store_installed_title">Ingen appbutik installerad</string>
-    <string name="nextcloud_files_app_no_store_installed_message">Ingen appbutik hittades. Installera Nextcloud-appen manuellt.</string>
+    <string name="nextcloud_files_app_no_store_installed_title">Nextcloud Files krävs</string>
+    <string name="nextcloud_files_app_no_store_installed_message">Installera först Nextcloud Files-appen på enheten för att fortsätta.</string>
     <string name="nextcloud_files_app_no_store_installed_action">Instruktioner</string>
 
     <string name="nextcloud_unsupported_method_action">Kontakt</string>
 
-    <string name="nextcloud_files_app_not_supported_title">Nextcloud-appen stöds inte</string>
-    <string name="nextcloud_files_app_not_supported_message">Den installerade versionen av Nextcloud-appen stöds inte. Uppdatera appen och försök igen.</string>
+    <string name="nextcloud_files_app_not_supported_title">Uppdatera Nextcloud Files-appen</string>
+    <string name="nextcloud_files_app_not_supported_message">Din version av Nextcloud Files-appen är för gammal och stöder ännu inte enkel inloggning.</string>
     <string name="nextcloud_files_app_not_supported_action">Uppdatera</string>
 
-    <string name="nextcloud_files_api_not_responding_title">Nextcloud-appen svarar inte</string>
-    <string name="nextcloud_files_api_not_responding_message">Nextcloud-appen svarar inte. Kontrollera appens inställningar och försök igen.</string>
+    <string name="nextcloud_files_api_not_responding_title">API:t svarar inte</string>
+    <string name="nextcloud_files_api_not_responding_message">Nextcloud Files-appens API svarar inte. Det beror troligen på batterioptimeringarna på telefonen. Försök inaktivera batterioptimeringen för båda apparna (Nextcloud Files och den här appen). Om det inte hjälper kan du försöka rensa lagringen för båda apparna.</string>
     <string name="nextcloud_files_api_not_responding_action">Inställningar</string>
 
-    <string name="sso_canceled">SSO-import avbruten</string>
-    <string name="sso_canceled_message">SSO-import avbruten av användaren</string>
+    <string name="sso_canceled">Importen för enkel inloggning avbröts</string>
+    <string name="sso_canceled_message">Användaren avbröt importen för enkel inloggning</string>
 
     </resources>

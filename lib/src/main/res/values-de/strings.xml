@@ -38,7 +38,7 @@
 
     <string name="nextcloud_files_app_no_store_installed_title">Dateien-App für Nextcloud erforderlich</string>
     <string name="nextcloud_files_app_no_store_installed_message">Um fortzufahren, installieren Sie bitte zuerst die Nextcloud Dateien-App auf Ihrem Gerät.</string>
-    <string name="nextcloud_files_app_no_store_installed_action">Zubereitung</string>
+    <string name="nextcloud_files_app_no_store_installed_action">Anweisungen</string>
 
     <string name="nextcloud_unsupported_method_action">Kontakt</string>
 
