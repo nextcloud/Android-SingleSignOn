@@ -20,7 +20,7 @@
     <string name="android_get_accounts_permission_not_granted_exception_message">Um das Nextcloud Single-Sign-On auf diesem Gerät nutzen zu können, müssen Sie die Berechtigung zum Zugriff auf Ihre Konten erteilen</string>
 
     <string name="token_mismatch_title">Authentifizierungsfehler</string>
-    <string name="token_mismatch_message">Der Authentifizierungs-Token stimmt nicht überein oder dem Paketnamen fehlt die Berechtigung für diese Aktion</string>
+    <string name="token_mismatch_message">Das Authentifizierungstoken stimmt nicht überein oder dem Paketnamen fehlt die Berechtigung für diese Aktion</string>
 
     <string name="nextcloud_files_app_not_installed_title">Nextcloud-Files ist nicht installiert</string>
     <string name="nextcloud_files_app_not_installed_message">Diese App benötigt die Nextcloud Files-App. Bitte installieren Sie diese, um diese App nutzen zu können.</string>
