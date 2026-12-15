@@ -13,7 +13,7 @@
     <string name="unknown_error_title">Okänt fel</string>
 
     <string name="no_current_account_selected_exception_title">Inget konto har valts</string>
-    <string name="no_current_account_selected_exception_message">Du måste ange det aktuella kontot innan du utför åtgärden. Läs dokumentationen om hur du gör.</string>
+    <string name="no_current_account_selected_exception_message">Du måste välja vilket konto som ska användas innan du utför åtgärden. Se dokumentationen för anvisningar.</string>
     <string name="no_current_account_selected_exception_action">Dokumentation</string>
 
     <string name="android_get_accounts_permission_not_granted_exception_title">Behörighet har inte beviljats</string>
@@ -23,7 +23,7 @@
     <string name="token_mismatch_message">Den angivna autentiseringstoken stämmer inte, eller så saknar paketnamnet behörighet att utföra åtgärden</string>
 
     <string name="nextcloud_files_app_not_installed_title">Appen Nextcloud Files är inte installerad</string>
-    <string name="nextcloud_files_app_not_installed_message">Den här appen kräver Nextcloud Files-appen. Installera den för att använda funktionen.</string>
+    <string name="nextcloud_files_app_not_installed_message">Den här appen kräver Nextcloud Files. Installera appen Nextcloud Files för att kunna använda den här appen.</string>
     <string name="nextcloud_files_app_not_installed_action">Installera</string>
 
     <string name="nextcloud_files_app_account_not_found_title">Kontot hittades inte</string>
@@ -43,7 +43,7 @@
     <string name="nextcloud_unsupported_method_action">Kontakt</string>
 
     <string name="nextcloud_files_app_not_supported_title">Uppdatera Nextcloud Files-appen</string>
-    <string name="nextcloud_files_app_not_supported_message">Din version av Nextcloud Files-appen är för gammal och stöder ännu inte enkel inloggning.</string>
+    <string name="nextcloud_files_app_not_supported_message">Du använder en äldre version av Nextcloud Files-appen, som ännu inte stöder enkel inloggning.</string>
     <string name="nextcloud_files_app_not_supported_action">Uppdatera</string>
 
     <string name="nextcloud_files_api_not_responding_title">API:t svarar inte</string>
