@@ -20,7 +20,7 @@
     <string name="android_get_accounts_permission_not_granted_exception_message">Um das Nextcloud Single-Sign-On auf diesem Gerät nutzen zu können, müssen Sie die Berechtigung zum Zugriff auf Ihre Konten erteilen</string>
 
     <string name="token_mismatch_title">Authentifizierungsfehler</string>
-    <string name="token_mismatch_message">Der Authentifizierungs-Token stimmt nicht überein oder dem Paketnamen fehlt die Berechtigung für diese Aktion</string>
+    <string name="token_mismatch_message">Das Authentifizierungstoken stimmt nicht überein oder dem Paketnamen fehlt die Berechtigung für diese Aktion</string>
 
     <string name="nextcloud_files_app_not_installed_title">Nextcloud-Files ist nicht installiert</string>
     <string name="nextcloud_files_app_not_installed_message">Diese App benötigt die Nextcloud Files-App. Bitte installieren Sie diese, um diese App nutzen zu können.</string>
@@ -38,12 +38,12 @@
 
     <string name="nextcloud_files_app_no_store_installed_title">Dateien-App für Nextcloud erforderlich</string>
     <string name="nextcloud_files_app_no_store_installed_message">Um fortzufahren, installieren Sie bitte zuerst die Nextcloud Dateien-App auf Ihrem Gerät.</string>
-    <string name="nextcloud_files_app_no_store_installed_action">Zubereitung</string>
+    <string name="nextcloud_files_app_no_store_installed_action">Anweisungen</string>
 
     <string name="nextcloud_unsupported_method_action">Kontakt</string>
 
     <string name="nextcloud_files_app_not_supported_title">Nextcloud Files-App aktualisieren</string>
-    <string name="nextcloud_files_app_not_supported_message">Bei Ihrer Nextcloud Files-App handelt es sich um eine ältere Version, die die Single Sign-On-Funktion noch nicht unterstützt.</string>
+    <string name="nextcloud_files_app_not_supported_message">Bei Ihrer Nextcloud-Files-App handelt es sich um eine ältere Version, die die Single-Sign-On-Funktion noch nicht unterstützt.</string>
     <string name="nextcloud_files_app_not_supported_action">Aktualisieren</string>
 
     <string name="nextcloud_files_api_not_responding_title">API reagiert nicht</string>
