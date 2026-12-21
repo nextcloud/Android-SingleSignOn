@@ -20,7 +20,7 @@
     <string name="android_get_accounts_permission_not_granted_exception_message">برای استفاده از Single Sign On نکست‌کلود در این دستگاه، باید اجازه دسترسی به حساب‌های خود را بدهید.</string>
 
     <string name="token_mismatch_title">خطا در اعتبارسنجی</string>
-    <string name="token_mismatch_message">مشروط به تأیید اعتبار، مطابقت ندارد یا نام بسته برای انجام این کار مجاز نیست</string>
+    <string name="token_mismatch_message">توکن احراز هویت ارائه‌شده مطابقت ندارد یا نام بسته مجاز به انجام این کار نیست</string>
 
     <string name="nextcloud_files_app_not_installed_title">فایل‌های نکست‌کلود نصب نشده</string>
     <string name="nextcloud_files_app_not_installed_message">این برنامه به برنامه فایل‌های نکست‌کلود وابسته است. لطفاً آن را برای استفاده از این برنامه نصب کنید.</string>
