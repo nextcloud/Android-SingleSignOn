@@ -20,7 +20,7 @@
     <string name="android_get_accounts_permission_not_granted_exception_message">För att använda Nextclouds funktion för enkel inloggning på den här enheten måste du ge appen behörighet att komma åt dina konton</string>
 
     <string name="token_mismatch_title">Fel vid autentisering</string>
-    <string name="token_mismatch_message">Autentiseringstoken stämmer inte, eller så saknar paketnamnet behörighet att utföra åtgärden</string>
+    <string name="token_mismatch_message">Den angivna autentiseringstokenen stämmer inte eller så saknar paketnamnet behörighet att utföra åtgärden</string>
 
     <string name="nextcloud_files_app_not_installed_title">Appen Nextcloud Files är inte installerad</string>
     <string name="nextcloud_files_app_not_installed_message">Den här appen kräver Nextcloud Files. Installera appen Nextcloud Files för att kunna använda den här appen.</string>
