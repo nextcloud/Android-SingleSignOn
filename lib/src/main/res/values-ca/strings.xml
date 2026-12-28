@@ -17,10 +17,10 @@
     <string name="no_current_account_selected_exception_action">Documentació</string>
 
     <string name="android_get_accounts_permission_not_granted_exception_title">No s\'ha concedit el permís</string>
-    <string name="android_get_accounts_permission_not_granted_exception_message">Per utilitzar l\'inici de sessió únic de Nextcloud en aquest dispositiu, heu de concedir el permís per accedir als vostres comptes</string>
+    <string name="android_get_accounts_permission_not_granted_exception_message">Per utilitzar l\'inici de sessió únic de Nextcloud en aquest dispositiu, heu de concedir el permís per a accedir als vostres comptes</string>
 
     <string name="token_mismatch_title">Error d\'autenticació</string>
-    <string name="token_mismatch_message">L\'identificador (token) d\'autentificació que heu proporcionat no coincideix o el nom del paquet no té permís per realitzar aquesta acció</string>
+    <string name="token_mismatch_message">L\'identificador (token) d\'autentificació que heu proporcionat no coincideix o el nom del paquet no té permís per a fer aquesta acció</string>
 
     <string name="nextcloud_files_app_not_installed_title">L\'aplicació Fitxers del Nextcloud no està instal·lada</string>
     <string name="nextcloud_files_app_not_installed_message">Aquesta aplicació depèn de l\'aplicació Fitxers del Nextcloud. Instal·leu-la per utilitzar aquesta aplicació.</string>
