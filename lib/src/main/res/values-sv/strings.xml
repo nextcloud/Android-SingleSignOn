@@ -23,7 +23,7 @@
     <string name="token_mismatch_message">Den angivna autentiseringstokenen stämmer inte eller så saknar paketnamnet behörighet att utföra åtgärden</string>
 
     <string name="nextcloud_files_app_not_installed_title">Appen Nextcloud Files är inte installerad</string>
-    <string name="nextcloud_files_app_not_installed_message">Den här appen kräver Nextcloud Files. Installera appen Nextcloud Files för att kunna använda den här appen.</string>
+    <string name="nextcloud_files_app_not_installed_message">Den här appen kräver Nextcloud-appen för filer. Installera den för att använda den här appen.</string>
     <string name="nextcloud_files_app_not_installed_action">Installera</string>
 
     <string name="nextcloud_files_app_account_not_found_title">Kontot hittades inte</string>
@@ -42,12 +42,12 @@
 
     <string name="nextcloud_unsupported_method_action">Kontakt</string>
 
-    <string name="nextcloud_files_app_not_supported_title">Uppdatera Nextcloud Files-appen</string>
-    <string name="nextcloud_files_app_not_supported_message">Du använder en äldre version av Nextcloud Files-appen, som ännu inte stöder enkel inloggning.</string>
+    <string name="nextcloud_files_app_not_supported_title">Uppdatera Nextcloud-appen för filer</string>
+    <string name="nextcloud_files_app_not_supported_message">Du använder en äldre version av Nextcloud-appen för filer som ännu inte stöder enkel inloggning.</string>
     <string name="nextcloud_files_app_not_supported_action">Uppdatera</string>
 
     <string name="nextcloud_files_api_not_responding_title">API:t svarar inte</string>
-    <string name="nextcloud_files_api_not_responding_message">Nextcloud Files-appens API svarar inte. Det beror troligen på batterioptimeringarna på telefonen. Försök inaktivera batterioptimeringen för båda apparna (Nextcloud Files och den här appen). Om det inte hjälper kan du försöka rensa lagringen för båda apparna.</string>
+    <string name="nextcloud_files_api_not_responding_message">API:et för Nextcloud-appen för filer svarar inte. Det beror troligen på batterioptimeringen på telefonen. Försök inaktivera batterioptimeringen för båda apparna (Nextcloud Files och den här appen). I övriga fall kan du försöka rensa lagringen för båda apparna.</string>
     <string name="nextcloud_files_api_not_responding_action">Inställningar</string>
 
     <string name="sso_canceled">Importen för enkel inloggning avbröts</string>
