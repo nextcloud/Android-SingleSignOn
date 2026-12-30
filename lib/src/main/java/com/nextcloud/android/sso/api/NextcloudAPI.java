@@ -42,7 +42,7 @@ public class NextcloudAPI implements AutoCloseable {
     private static final EmptyResponse EMPTY_RESPONSE = new EmptyResponse();
 
     private final NetworkRequest networkRequest;
-    private Gson gson;
+    private volatile Gson gson;
 
     @Documented
     @Target(METHOD)
@@ -133,7 +133,11 @@ public class NextcloudAPI implements AutoCloseable {
                 //noinspection unchecked
                 result = (T) EMPTY_RESPONSE;
             } else {
-                result = gson.fromJson(targetReader, targetEntity);
+                final Gson currentGson = gson;
+                if (currentGson == null) {
+                    throw new IllegalStateException(NetworkRequest.DESTROYED_ERROR_MESSAGE);
+                }
+                result = currentGson.fromJson(targetReader, targetEntity);
                 if (result == null) {
                     if (targetEntity == Object.class) {
                         //noinspection unchecked
